@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- WAJIB untuk semua ukuran layar -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ultra Responsive UI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    background:#07070b;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    color:white;
+}
+
+/* ===== CONTAINER AUTO SCALE ===== */
+.container{
+    width:min(95vw, 500px); /* otomatis ikut layar */
+    margin-top:clamp(14px,4vw,32px);
+    display:flex;
+    flex-direction:column;
+    gap:clamp(14px,3vw,22px);
+}
+
+/* ===== IMAGE BOX ===== */
+
+.image-box{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9; /* menjaga proporsi di semua device */
+    border-radius:clamp(14px,2.5vw,20px);
+    overflow:hidden;
+    background:#111;
+    box-shadow:0 8px 24px rgba(120,0,255,0.25);
+}
+
+/* Kilau tipis smooth (ringan GPU) */
+.image-box::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(255,255,255,0.22),
+        transparent 60%
+    );
+    transform:translateX(-150%) skewX(-18deg);
+    animation:shine 7s ease-in-out infinite;
+}
+
+@keyframes shine{
+    to{
+        transform:translateX(150%) skewX(-18deg);
+    }
+}
+
+.image-box img{
+    width:100%;
+    height:75%;
+    object-fit:cover;
+}
+
+.caption{
+    height:25%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to top,#0c0016,#140022);
+    font-weight:600;
+    font-size:clamp(14px,2.5vw,18px);
+    letter-spacing:.5px;
+}
+
+/* ===== CONTROL PANEL ===== */
+
+.panel-title{
+    width:fit-content;
+    padding:6px 18px;
+    align-self:center;
+    border-radius:10px;
+    font-weight:700;
+    font-size:clamp(13px,2.4vw,16px);
+
+    background:linear-gradient(120deg,#d4b46a,#fff0b3);
+    -webkit-background-clip:text;
+    color:transparent;
+
+    border:1px solid rgba(255,215,120,0.25);
+}
+
+.control-panel{
+    width:100%;
+    border-radius:clamp(14px,2.5vw,18px);
+    background:#0d0018;
+    box-shadow:0 6px 20px rgba(120,0,255,0.18);
+    padding:clamp(12px,3vw,18px);
+}
+
+/* ===== TEXTAREA ===== */
+
+textarea{
+    width:100%;
+    height:clamp(90px,18vw,130px);
+    resize:none;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:#140022;
+    color:white;
+    padding:10px;
+    outline:none;
+    font-size:clamp(13px,2.4vw,15px);
+}
+
+/* ===== BUTTON WARNA WARNI ===== */
+
+.send-btn{
+    margin-top:12px;
+    width:100%;
+    padding:clamp(9px,2.5vw,12px);
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    border:2px solid transparent;
+    color:white;
+
+    background-image:
+        linear-gradient(#0f0f14,#0f0f14),
+        linear-gradient(120deg,
+            #ff00cc,
+            #7a5cff,
+            #00e5ff,
+            #00ff99,
+            #ffcc00,
+            #ff00cc);
+
+    background-origin:border-box;
+    background-clip:padding-box, border-box;
+    background-size:100% 100%, 300% 100%;
+
+    animation:rainbow 8s linear infinite;
+}
+
+@keyframes rainbow{
+    to{
+        background-position:0 0, 300% 0;
+    }
+}
+
+.send-btn:active{
+    transform:scale(.98);
+}
+
+/* ===== DESKTOP IMPROVEMENT ===== */
+@media (min-width:900px){
+
+    body{
+        align-items:center;
+    }
+
+    .container{
+        margin-top:0;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="image-box">
+        <img src="https://files.catbox.moe/do34k4.jpg">
+        <div class="caption">Massage for Developing</div>
+    </div>
+
+    <div class="panel-title">CONTROL PANEL</div>
+
+    <div class="control-panel">
+        <textarea placeholder="Tulis pesan bebas..."></textarea>
+        <button class="send-btn">KIRIM</button>
+    </div>
+
+</div>
+
+</body>
+  </html>
